@@ -28,7 +28,7 @@ llm-eval = "llm_eval.cli:main"
 where = ["src"]
 
 [project.optional-dependencies]
-dev = ["coverage>=7"]
+dev = ["coverage>=7.16.2"]
 
 [tool.coverage.run]
 source = ["src/llm_eval"]
