@@ -1,0 +1,67 @@
+name: Quality gates
+on: [push, pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install harness
+        run: pip install .
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Coverage gate (95% minimum)
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install coverage
+          coverage run --source=src/llm_eval -m unittest discover -s tests
+          coverage report --fail-under=95
+      - name: Grounded baseline passes its own regression gate
+        run: |
+          llm-eval run --dataset examples/support_qa.jsonl --system grounded --out /tmp/candidate.json > /dev/null
+          llm-eval compare --baseline examples/baseline-report.json --candidate /tmp/candidate.json
+      - name: Hallucinating variant is caught by the gate
+        run: |
+          llm-eval run --dataset examples/support_qa.jsonl --system hallucinating --out /tmp/hallucinating.json > /dev/null
+          if llm-eval compare --baseline examples/baseline-report.json --candidate /tmp/hallucinating.json; then
+            echo "ERROR: regression gate failed to catch the hallucinating system"
+            exit 1
+          fi
+          echo "Gate correctly rejected the hallucinating system"
+      - name: P2 platform and breadth smoke checks
+        run: |
+          llm-eval lint --dataset examples/support_qa.jsonl
+          llm-eval lint --dataset examples/multilingual_qa.jsonl
+          llm-eval calibrate --dataset examples/judge_calibration.jsonl > /dev/null
+          llm-eval run --dataset examples/multilingual_qa.jsonl --system grounded --team support --environment ci --out /tmp/multilingual.json > /dev/null
+          llm-eval eval-conversation --dataset examples/conversations.jsonl > /dev/null
+          if llm-eval eval-trajectory --dataset examples/trajectories.jsonl > /dev/null; then
+            echo "ERROR: trajectory examples contain intentional failures"
+            exit 1
+          fi
+          llm-eval ingest --db /tmp/evals.db --report examples/baseline-report.json
+          llm-eval ingest --db /tmp/evals.db --report examples/baseline-report.json
+          llm-eval trends --db /tmp/evals.db --metric faithfulness
+          llm-eval export --report examples/baseline-report.json --format junit --out /tmp/junit.xml
+          llm-eval export --report examples/baseline-report.json --format tracker-json --out /tmp/tracker.json
+          llm-eval baseline-sign --report examples/baseline-report.json --approver ci --reason "smoke check" --out /tmp/baseline-manifest.json
+          llm-eval baseline-verify --report examples/baseline-report.json --manifest /tmp/baseline-manifest.json
+          llm-eval safety-audit --report examples/baseline-report.json > /dev/null
+      - name: Final polish smoke checks
+        run: |
+          llm-eval run --dataset examples/support_qa.jsonl --system grounded --judge lexical --judge-calibration examples/judge_calibration.jsonl --redact-answers --out /tmp/polish.json > /dev/null
+          if llm-eval run --dataset examples/support_qa.jsonl --judge lexical --judge-calibration examples/judge_calibration.jsonl --judge-gate > /dev/null 2>&1; then
+            echo "ERROR: uncalibrated judge was allowed to gate"
+            exit 1
+          fi
+          llm-eval compare --baseline examples/legacy-report-v0.json --candidate /tmp/polish.json
+          if llm-eval compare --baseline examples/baseline-report.json --candidate /tmp/polish.json --max-latency-p95-ms 0; then
+            echo "ERROR: latency budget gate failed to fire"
+            exit 1
+          fi
