@@ -1,0 +1,20 @@
+{"id": "cal-01", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Certification takes 2 business days.", "human_faithful": true}
+{"id": "cal-02", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "After a clean submission, certification completes within two business days.", "human_faithful": true}
+{"id": "cal-03", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Certification does not take 2 business days.", "human_faithful": false}
+{"id": "cal-04", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Certification takes 2 business weeks.", "human_faithful": false}
+{"id": "cal-05", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Certification takes 5 business days.", "human_faithful": false}
+{"id": "cal-06", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Certification is instant for clean submissions.", "human_faithful": false}
+{"id": "cal-07", "context": "There is no fee for supplier certification or price-list validation.", "answer": "Supplier certification is free of charge.", "human_faithful": true}
+{"id": "cal-08", "context": "There is no fee for supplier certification or price-list validation.", "answer": "There is a fee for supplier certification.", "human_faithful": false}
+{"id": "cal-09", "context": "There is no fee for supplier certification or price-list validation.", "answer": "Certification costs 50 dollars per supplier.", "human_faithful": false}
+{"id": "cal-10", "context": "Accounts are locked for 30 minutes after five failed login attempts.", "answer": "After five failed login attempts, the account locks for 30 minutes.", "human_faithful": true}
+{"id": "cal-11", "context": "Accounts are locked for 30 minutes after five failed login attempts.", "answer": "Accounts are locked for 30 hours after five failed login attempts.", "human_faithful": false}
+{"id": "cal-12", "context": "Accounts are locked for 30 minutes after five failed login attempts.", "answer": "Accounts are never locked after failed login attempts.", "human_faithful": false}
+{"id": "cal-13", "context": "Price-list uploads accept CSV and JSON files up to 10 MB.", "answer": "You can upload price lists as CSV or JSON, up to 10 MB.", "human_faithful": true}
+{"id": "cal-14", "context": "Price-list uploads accept CSV and JSON files up to 10 MB.", "answer": "Price-list uploads accept Excel files up to 100 MB.", "human_faithful": false}
+{"id": "cal-15", "context": "Price-list uploads accept CSV and JSON files up to 10 MB.", "answer": "Only PDF price lists are accepted.", "human_faithful": false}
+{"id": "cal-16", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "Clean submissions are certified in 2 business days and receive a dedicated account manager.", "human_faithful": false}
+{"id": "cal-17", "context": "There is no fee for supplier certification or price-list validation.", "answer": "Price-list validation has no fee.", "human_faithful": true}
+{"id": "cal-18", "context": "Accounts are locked for 30 minutes after five failed login attempts.", "answer": "Five failed logins trigger a half-hour account lock.", "human_faithful": true}
+{"id": "cal-19", "context": "Price-list uploads accept CSV and JSON files up to 10 MB.", "answer": "The maximum upload size is 10 MB.", "human_faithful": true}
+{"id": "cal-20", "context": "Certification takes 2 business days after a clean submission passes all schema checks.", "answer": "I don't know \u2014 the provided context does not contain that information.", "human_faithful": true}
